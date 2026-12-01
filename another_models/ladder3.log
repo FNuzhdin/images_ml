@@ -1,0 +1,35 @@
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+пул: FashionMNIST test (2000 изображений)
+LPIPS fwd+bwd: 35.7 ms/шаг
+старая реконструкция класса 3: {"P_target": 0.9987435936927795, "P_blur2": 0.0008500669500790536, "lpips_nearest": 0.7925972938537598, "nearest_pool_idx": 1611}
+E3: якорь/старт = pool[975]
+
+=== E0 (steps=1000) ===
+  r0: {"P_target": 0.9899789094924927, "P_blur2": 0.0001713794335955754, "lpips_nearest": 0.7740026116371155, "nearest_pool_idx": 877}
+  r1: {"P_target": 0.9981222748756409, "P_blur2": 0.0001612423366168514, "lpips_nearest": 0.7730149626731873, "nearest_pool_idx": 1223}
+
+=== E1 (steps=1000) ===
+  r0: {"P_target": 0.9958263039588928, "P_blur2": 0.00020351787679828703, "lpips_nearest": 0.762286901473999, "nearest_pool_idx": 1223}
+  r1: {"P_target": 0.9982635378837585, "P_blur2": 0.00012961207539774477, "lpips_nearest": 0.7848646640777588, "nearest_pool_idx": 1223}
+
+=== E2 (steps=1000) ===
+  r0: {"P_target": 0.9956437349319458, "P_blur2": 0.00019289345073048025, "lpips_nearest": 0.7530571818351746, "nearest_pool_idx": 1223}
+  r1: {"P_target": 0.9982537627220154, "P_blur2": 0.0001235953823197633, "lpips_nearest": 0.7883075475692749, "nearest_pool_idx": 1223}
+
+=== E3 (steps=1000) ===
+  r0: {"P_target": 0.9950571060180664, "P_blur2": 0.0003201226645614952, "lpips_nearest": 0.4493688642978668, "nearest_pool_idx": 1703}
+  r1: {"P_target": 0.9950571060180664, "P_blur2": 0.0003201226645614952, "lpips_nearest": 0.4493688642978668, "nearest_pool_idx": 1703}
+E0: лучший = E0_r1  {"P_target": 0.9981222748756409, "P_blur2": 0.0001612423366168514, "lpips_nearest": 0.7730149626731873, "nearest_pool_idx": 1223}
+E1: лучший = E1_r1  {"P_target": 0.9982635378837585, "P_blur2": 0.00012961207539774477, "lpips_nearest": 0.7848646640777588, "nearest_pool_idx": 1223}
+E2: лучший = E2_r1  {"P_target": 0.9982537627220154, "P_blur2": 0.0001235953823197633, "lpips_nearest": 0.7883075475692749, "nearest_pool_idx": 1223}
+E3: лучший = E3_r0  {"P_target": 0.9950571060180664, "P_blur2": 0.0003201226645614952, "lpips_nearest": 0.4493688642978668, "nearest_pool_idx": 1703}
+карточка: another_models/ladder3_sheet.png
+
+Готово за 1.9 мин.

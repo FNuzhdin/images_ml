@@ -1,0 +1,31 @@
+nohup: ignoring input
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+пул: CIFAR-10 test (2000 изображений)
+класс 0: mean_rgb=(0.64, 0.491, 0.359)
+   anchor pool[1123] (cat), d_dist=0.020
+   anchor pool[246] (car), d_dist=0.039
+   anchor pool[1097] (dog), d_dist=0.041
+класс 1: mean_rgb=(0.643, 0.498, 0.359)
+   anchor pool[670] (frog), d_dist=0.033
+   anchor pool[1150] (bird), d_dist=0.041
+   anchor pool[1788] (cat), d_dist=0.044
+класс 2: mean_rgb=(0.64, 0.494, 0.358)
+   anchor pool[1823] (airplane), d_dist=0.051
+   anchor pool[1339] (dog), d_dist=0.058
+   anchor pool[543] (horse), d_dist=0.080
+класс 3: mean_rgb=(0.644, 0.501, 0.36)
+   anchor pool[182] (bird), d_dist=0.077
+   anchor pool[1898] (airplane), d_dist=0.080
+   anchor pool[339] (horse), d_dist=0.080
+класс 4: mean_rgb=(0.641, 0.498, 0.362)
+   anchor pool[1561] (dog), d_dist=0.085
+   anchor pool[1582] (truck), d_dist=0.090
+   anchor pool[1227] (cat), d_dist=0.093
+сохранено: another_models/stage2_anchors.json

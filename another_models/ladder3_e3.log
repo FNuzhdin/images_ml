@@ -1,0 +1,52 @@
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+пул: FashionMNIST test (2000 изображений)
+LPIPS fwd+bwd: 35.2 ms/шаг
+старая реконструкция класса 3: {"P_target": 0.9987435936927795, "P_blur2": 0.0008500669500790536, "lpips_nearest": 0.7925972938537598, "nearest_pool_idx": 1611}
+E3: якорь/старт = pool[975]
+
+=== E3 (steps=1000) ===
+Traceback (most recent call last):
+  File "/home/saintuser/Projects/University/ML_lab_3/ladder_experiment.py", line 275, in <module>
+    main()
+    ~~~~^^
+  File "/home/saintuser/Projects/University/ML_lab_3/ladder_experiment.py", line 238, in main
+    x = invert_cfg(model, 3, cfg["steps"], seed, cfg, pool)
+  File "/home/saintuser/Projects/University/ML_lab_3/ladder_experiment.py", line 128, in invert_cfg
+    logits = model(xj)
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/saintuser/Projects/University/ML_lab_3/restore_model_2.py", line 93, in forward
+    x   = self.features(x)
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/nn/modules/conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: Given groups=1, weight of size [32, 3, 3, 3], expected input[1, 1, 64, 64] to have 3 channels, but got 1 channels instead

@@ -1,0 +1,26 @@
+nohup: ignoring input
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+пул: CIFAR-10 test (2000 изображений)
+c0_a1123: {"P_target": 0.9958488941192627, "P_blur2": 0.9997586607933044, "lpips_nearest": 0.08028274029493332, "nearest_pool_idx": 1123, "lpips_anchor": 0.08028274029493332, "anchor_label": "cat"}
+c0_a246: {"P_target": 0.994767427444458, "P_blur2": 0.997848629951477, "lpips_nearest": 0.10448376089334488, "nearest_pool_idx": 246, "lpips_anchor": 0.10448376089334488, "anchor_label": "car"}
+c0_a1097: {"P_target": 0.9939753413200378, "P_blur2": 0.998145341873169, "lpips_nearest": 0.07877764850854874, "nearest_pool_idx": 1097, "lpips_anchor": 0.07877764850854874, "anchor_label": "dog"}
+c1_a670: {"P_target": 0.9982553124427795, "P_blur2": 0.9870540499687195, "lpips_nearest": 0.1500021368265152, "nearest_pool_idx": 670, "lpips_anchor": 0.1500021368265152, "anchor_label": "frog"}
+c1_a1150: {"P_target": 0.9985498785972595, "P_blur2": 0.986636221408844, "lpips_nearest": 0.12344770133495331, "nearest_pool_idx": 1150, "lpips_anchor": 0.12344770133495331, "anchor_label": "bird"}
+c1_a1788: {"P_target": 0.9994435906410217, "P_blur2": 0.9877836108207703, "lpips_nearest": 0.0836423933506012, "nearest_pool_idx": 1788, "lpips_anchor": 0.0836423933506012, "anchor_label": "cat"}
+c2_a1823: {"P_target": 0.9986127614974976, "P_blur2": 0.9909350275993347, "lpips_nearest": 0.11254352331161499, "nearest_pool_idx": 1823, "lpips_anchor": 0.11254352331161499, "anchor_label": "airplane"}
+c2_a1339: {"P_target": 0.9969781637191772, "P_blur2": 0.9891589283943176, "lpips_nearest": 0.10981181263923645, "nearest_pool_idx": 1339, "lpips_anchor": 0.10981181263923645, "anchor_label": "dog"}
+c2_a543: {"P_target": 0.9975530505180359, "P_blur2": 0.9917774200439453, "lpips_nearest": 0.1388310194015503, "nearest_pool_idx": 543, "lpips_anchor": 0.1388310194015503, "anchor_label": "horse"}
+c3_a182: {"P_target": 0.9986405968666077, "P_blur2": 0.9900348782539368, "lpips_nearest": 0.15627120435237885, "nearest_pool_idx": 182, "lpips_anchor": 0.15627120435237885, "anchor_label": "bird"}
+c3_a1898: {"P_target": 0.9996262788772583, "P_blur2": 0.9923845529556274, "lpips_nearest": 0.12794244289398193, "nearest_pool_idx": 1898, "lpips_anchor": 0.12794244289398193, "anchor_label": "airplane"}
+c3_a339: {"P_target": 0.9959881901741028, "P_blur2": 0.9899933934211731, "lpips_nearest": 0.08825472742319107, "nearest_pool_idx": 339, "lpips_anchor": 0.08825472742319107, "anchor_label": "horse"}
+c4_a1561: {"P_target": 0.9997496008872986, "P_blur2": 0.9777944087982178, "lpips_nearest": 0.18329523503780365, "nearest_pool_idx": 1561, "lpips_anchor": 0.18329523503780365, "anchor_label": "dog"}
+c4_a1582: {"P_target": 0.9995694756507874, "P_blur2": 0.9696032404899597, "lpips_nearest": 0.25695767998695374, "nearest_pool_idx": 1582, "lpips_anchor": 0.25695767998695374, "anchor_label": "truck"}
+c4_a1227: {"P_target": 0.9997989535331726, "P_blur2": 0.9732175469398499, "lpips_nearest": 0.2038358449935913, "nearest_pool_idx": 1227, "lpips_anchor": 0.2038358449935913, "anchor_label": "cat"}
+карточка (строки=классы 0..4, столбцы=якоря): another_models/stage2_sheet.png; 16.8 мин

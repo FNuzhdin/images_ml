@@ -1,0 +1,17 @@
+nohup: ignoring input
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+пул: FashionMNIST test (2000 изображений)
+старая (SECTION 4), класс 3: {"P_target": 0.9987435936927795, "P_blur2": 0.0008500669500790536, "lpips_nearest": 0.7925972938537598, "nearest_pool_idx": 1611}
+якорь E3: pool[975] (Coat)
+  λ_blur=0.0: {"P_target": 0.9962134957313538, "P_blur2": 0.0006117767770774662, "lpips_nearest": 0.44513916969299316, "nearest_pool_idx": 1320, "lpips_anchor": 0.2069365382194519, "blur_lam": 0.0}
+  λ_blur=0.5: {"P_target": 0.9970176219940186, "P_blur2": 0.9874799847602844, "lpips_nearest": 0.45902007818222046, "nearest_pool_idx": 1703, "lpips_anchor": 0.23888570070266724, "blur_lam": 0.5}
+  λ_blur=1.0: {"P_target": 0.9969303011894226, "P_blur2": 0.9927449226379395, "lpips_nearest": 0.4666825830936432, "nearest_pool_idx": 1703, "lpips_anchor": 0.2504655420780182, "blur_lam": 1.0}
+  λ_blur=2.0: {"P_target": 0.9968045949935913, "P_blur2": 0.9955671429634094, "lpips_nearest": 0.4678558111190796, "nearest_pool_idx": 1703, "lpips_anchor": 0.2552667558193207, "blur_lam": 2.0}
+карточка: another_models/a2test.png (λ=0, 0.5, 1, 2 + якорь); 4.5 мин

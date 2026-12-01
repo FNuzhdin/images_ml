@@ -1,0 +1,16 @@
+nohup: ignoring input
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/torch/jit/_serialization.py:170: FutureWarning: `torch.jit.load` is not supported in Python 3.14+ and may break. Please switch to `torch.export`.
+  warnings.warn(
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/saintuser/Projects/University/ML_lab_3/.venv/lib/python3.14/site-packages/lpips/weights/v0.1/vgg.pth
+пул: CIFAR-10 test (2000 изображений)
+refined c0_a1123: {"P_target": 0.9963244795799255, "P_blur2": 0.9997439980506897, "lpips_nearest": 0.07429546117782593, "nearest_pool_idx": 1123, "lpips_anchor": 0.07429546117782593}
+refined c1_a1788: {"P_target": 0.9994958639144897, "P_blur2": 0.9888343214988708, "lpips_nearest": 0.07823768258094788, "nearest_pool_idx": 1788, "lpips_anchor": 0.07823768258094788}
+refined c2_a1823: {"P_target": 0.9988632202148438, "P_blur2": 0.9915796518325806, "lpips_nearest": 0.10379984229803085, "nearest_pool_idx": 1823, "lpips_anchor": 0.10379984229803085}
+refined c3_a1898: {"P_target": 0.9995786547660828, "P_blur2": 0.9931696653366089, "lpips_nearest": 0.11465203016996384, "nearest_pool_idx": 1898, "lpips_anchor": 0.11465203016996384}
+refined c4_a1561: {"P_target": 0.9998089671134949, "P_blur2": 0.9805794358253479, "lpips_nearest": 0.17034374177455902, "nearest_pool_idx": 1561, "lpips_anchor": 0.17034374177455902}
+сохранено: stage2_winners.pt, stage2_final.json
