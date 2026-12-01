@@ -1,0 +1,39 @@
+{
+  "model": "another_models/model_traced_2.pt",
+  "num_classes": 5,
+  "n_restarts": 20,
+  "steps": 2500,
+  "use_bn": true,
+  "lr": 0.02,
+  "lambda_bn": 10.0,
+  "lambda_tv": 0.005,
+  "final_confidence": {
+    "0": 0.9997735619544983,
+    "1": 0.9987372756004333,
+    "2": 0.9999639987945557,
+    "3": 0.9987435936927795,
+    "4": 0.9997438788414001
+  },
+  "noise_sensitivity": {
+    "0": {
+      "base_confidence": 0.9997735619544983,
+      "avg_perturbation_drop": 9.116530418395995e-06
+    },
+    "1": {
+      "base_confidence": 0.9987372756004333,
+      "avg_perturbation_drop": -1.1016130447387695e-05
+    },
+    "2": {
+      "base_confidence": 0.9999639987945557,
+      "avg_perturbation_drop": 5.36203384399414e-06
+    },
+    "3": {
+      "base_confidence": 0.9987435936927795,
+      "avg_perturbation_drop": -8.54194164276123e-05
+    },
+    "4": {
+      "base_confidence": 0.9997438788414001,
+      "avg_perturbation_drop": -1.2676715850830079e-05
+    }
+  }
+}
