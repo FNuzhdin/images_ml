@@ -24,8 +24,12 @@ from ladder_experiment import (SmallCNN, invert_cfg, blur2, metrics_of,
                                POOL_SIZE, lp_dist, IMG)
 
 torch.set_num_threads(3)
-OUT_DIR = Path("another_models")
-OLD_PTH = OUT_DIR / "reconstructions_2.pth"
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_PTH = ROOT / "models" / "model_traced_2.pt"
+OUT_DIR = ROOT / "results" / "model_2" / "optimization"      # промежуточные результаты
+A2_DIR = ROOT / "results" / "model_2" / "blur_test"         # а2test (тест λ_blur)
+FINAL_PTH = ROOT / "results" / "model_2" / "final" / "reconstructions_2.pth"
+OLD_PTH = ROOT / "results" / "model_2" / "baseline" / "reconstructions_2_baseline.pth"
 ANCHORS_JSON = OUT_DIR / "stage2_anchors.json"
 FULL_TORCH = OUT_DIR / "stage2_full.pt"
 WIN_TORCH = OUT_DIR / "stage2_winners.pt"
@@ -39,7 +43,7 @@ CIFAR_NAMES = ["airplane", "car", "bird", "cat", "deer",
 
 
 def load_model():
-    traced = torch.jit.load("another_models/model_traced_2.pt", map_location="cpu")
+    traced = torch.jit.load(str(MODEL_PTH), map_location="cpu")
     model = SmallCNN(5)
     model.load_state_dict(traced.state_dict())
     model.eval()
@@ -96,13 +100,15 @@ def cmd_a2test(pool, labels, names, pname, model):
         print(f"  λ_blur={lam}: " + json.dumps(m, ensure_ascii=False), flush=True)
     row = torch.cat([xs[0.0], xs[0.5], xs[1.0], xs[2.0], pool[anchor]], dim=0)
     grid = (make_grid(row, nrow=5, padding=4, pad_value=1.0) * 255).clamp(0, 255).to(torch.uint8)
-    Image.fromarray(grid.permute(1, 2, 0).numpy()).save(str(OUT_DIR / "a2test.png"))
+    A2_DIR.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(grid.permute(1, 2, 0).numpy()).save(str(A2_DIR / "a2test.png"))
     torch.save({f"blur{int(k * 10)}": v.squeeze(0) for k, v in xs.items()},
-               OUT_DIR / "a2test.pt")
+               A2_DIR / "a2test.pt")
     out = {"ref_old_class3": ref, "anchor": anchor, "runs": runs, "pool": pname,
            "minutes": (time.perf_counter() - t0) / 60}
-    METRICS_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"карточка: another_models/a2test.png (λ=0, 0.5, 1, 2 + якорь); "
+    (A2_DIR / "a2test_metrics.json").write_text(
+        json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"карточка: results/model_2/blur_test/a2test.png (λ=0, 0.5, 1, 2 + якорь); "
           f"{out['minutes']:.1f} мин")
 
 
@@ -216,12 +222,12 @@ def cmd_final(pool, labels, names, pname, model, pick=None):
         recons = {int(c): d[k] for c, k in final_map.items()}
         anchor_of = {int(c): int(k.split("a")[1]) for c, k in final_map.items()}
         src = "refined"
-    if not (OUT_DIR / "reconstructions_2_baseline.pth").exists():
-        shutil.copy2(OLD_PTH, OUT_DIR / "reconstructions_2_baseline.pth")
+    if not OLD_PTH.exists():
+        shutil.copy2(FINAL_PTH, OLD_PTH)
         print("бэкап старого: reconstructions_2_baseline.pth")
     exchange = {c: v.detach().cpu().clamp(0, 1).float() for c, v in recons.items()}
-    torch.save(exchange, OLD_PTH)
-    print(f"сохранены реконструкции: {OLD_PTH} (источник: {src})")
+    torch.save(exchange, FINAL_PTH)
+    print(f"сохранены реконструкции: {FINAL_PTH} (источник: {src})")
     metrics = {}
     for c in sorted(recons):
         m = metrics_of(model, recons[c], c, pool)
@@ -230,12 +236,13 @@ def cmd_final(pool, labels, names, pname, model, pick=None):
         print(f"c{c}: " + json.dumps(m, ensure_ascii=False))
     row = torch.cat([recons[c] for c in sorted(recons)], dim=0)
     grid = (make_grid(row, nrow=5, padding=4, pad_value=1.0) * 255).clamp(0, 255).to(torch.uint8)
-    Image.fromarray(grid.permute(1, 2, 0).numpy()).save(str(OUT_DIR / "stage2_final_sheet.png"))
+    Image.fromarray(grid.permute(1, 2, 0).numpy()).save(
+        str(FINAL_PTH.parent / "stage2_final_sheet.png"))
     prev = json.loads(METRICS_JSON.read_text()) if METRICS_JSON.exists() else {}
     prev["final"] = {"source": src, "metrics": metrics, "pool": pname}
     METRICS_JSON.write_text(json.dumps(prev, indent=2, ensure_ascii=False),
                             encoding="utf-8")
-    print("карточка: another_models/stage2_final_sheet.png")
+    print("карточка: results/model_2/final/stage2_final_sheet.png")
 
 
 def main():

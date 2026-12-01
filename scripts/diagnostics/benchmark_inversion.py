@@ -1,5 +1,7 @@
 """Бенчмарк одного шага градиентной инверсии (BN-вариант) на CPU."""
 import time
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -118,7 +120,8 @@ def time_bn_steps(model, target_class, steps, threads):
 
 def main():
     torch.manual_seed(0)
-    traced = torch.jit.load("another_models/model_traced_2.pt", map_location=DEVICE)
+    root = Path(__file__).resolve().parents[2]
+    traced = torch.jit.load(str(root / "models" / "model_traced_2.pt"), map_location=DEVICE)
     native = SmallCNN(5)
     native.load_state_dict(traced.state_dict())
     native.eval()

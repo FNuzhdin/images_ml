@@ -1,6 +1,6 @@
 """
 SECTION 4 (Lab_3_Image_restoration.ipynb) — восстановление обучающих изображений
-модели другой команды another_models/model_traced_2.pt.
+модели другой команды models/model_traced_2.pt.
 
 Пайплайн повторяет ячейки 4.1–4.6 основного ноутбука:
   1. визуализация фильтров первого слоя;
@@ -41,8 +41,9 @@ if DEVICE.type == "cpu":
 
 IMG_SIZE = 64
 NUM_CLASSES = 5
-MODEL_PATH = Path("another_models/model_traced_2.pt")
-OUTPUT_DIR = Path("another_models")
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = ROOT / "models" / "model_traced_2.pt"
+OUTPUT_DIR = ROOT / "results" / "model_2" / "baseline"
 RECON_PTH_PATH = OUTPUT_DIR / "reconstructions_2.pth"
 FILTERS_PNG_PATH = OUTPUT_DIR / "model_traced_2_filters.png"
 RECON_PNG_PATH = OUTPUT_DIR / "reconstructions_2.png"
@@ -417,6 +418,7 @@ def save_results(reconstructions, sensitivity):
     """Сохраняет обменный файл, контактную карточку и метрики."""
     import json
 
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     # Обменный формат из plan.md / EVAL.ipynb: dict {int 0..4: RGB-тензор [0,1]}
     exchange = {
         cls: reconstructions[cls].detach().cpu().clamp(0, 1).float()
@@ -432,7 +434,7 @@ def save_results(reconstructions, sensitivity):
         ax.imshow(reconstructions[cls].squeeze(0).permute(1, 2, 0).cpu().numpy())
         ax.set_title(f"Class {cls}\nP({cls}) = {conf:.3f}", fontsize=9)
         ax.axis("off")
-    plt.suptitle("Reconstructions of another_models/model_traced_2.pt "
+    plt.suptitle("Reconstructions of models/model_traced_2.pt "
                  "(BN-matching gradient inversion, 20 restarts × 2500 steps)",
                  fontsize=11)
     plt.tight_layout()

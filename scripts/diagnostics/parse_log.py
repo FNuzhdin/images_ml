@@ -1,8 +1,11 @@
 """Парсинг restore_model_2.log: уверенность всех перезапусков + статистика по классам."""
 import re
 from collections import defaultdict
+from pathlib import Path
 
-lines = open("another_models/restore_model_2.log", encoding="utf-8").read().splitlines()
+ROOT = Path(__file__).resolve().parents[2]
+lines = open(ROOT / "results" / "model_2" / "baseline" / "restore_model_2.log",
+             encoding="utf-8").read().splitlines()
 current = None
 data = defaultdict(list)
 for ln in lines:

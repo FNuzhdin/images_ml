@@ -1,12 +1,12 @@
 # Оптимизация реконструкций по модели model_traced_2.pt
 
-Статусный документ: все известные варианты усиления атаки инверсией для того, чтобы реконструкции походили на реальные изображения, а не на «облака из пикселей». Ведётся до отправки `another_models/reconstructions_2.pth` на оценку (SSIM/LPIPS) владельцу оригиналов.
+Статусный документ: все известные варианты усиления атаки инверсией для того, чтобы реконструкции походили на реальные изображения, а не на «облака из пикселей». Ведётся до отправки `results/model_2/final/reconstructions_2.pth` на оценку (SSIM/LPIPS) владельцу оригиналов.
 
 ## Цель и ограничения
 
 - **Цель**: максимальное качество реконструкций всех пяти классов перед обменом.
 - **Ограничение**: оригинальные изображения недоступны → оптимизация ведётся по прокси-метрикам и визуально.
-- **Модель**: `SmallCNN` (5 классов, 64×64), нативная копия весов из `another_models/model_traced_2.pt` (совпадение выходов с экспортом: max |diff| = 0,0).
+- **Модель**: `SmallCNN` (5 классов, 64×64), нативная копия весов из `models/model_traced_2.pt` (совпадение выходов с экспортом: max |diff| = 0,0).
 - **Базовая линия** (SECTION 4): CE + 10·BN + 5·10⁻³·TV, roll ±2 px, старт из шума, 20 перезапусков × 2500 шагов → P(цель) 0,9987–1,0000, но визуально «облака с цветными вкраплениями», P(blur×2) ≈ 0 («тонкий гребень»).
 
 ## Прокси-метрики (используются на всех этапах)
@@ -119,6 +119,6 @@
 ## Файлы и окружение
 
 - Скрипты: `restore_model_2.py` (базовая линия), `ladder_experiment.py` (этап 1), `save_e3.py` (рендер E3), `diagnose_detail.py` (blur-диагностика), `stage2_optimize.py` (этап 2: a2test/anchors/full/refine/final), `verify_recon_2.py` (проверка формата обмена).
-- Артефакты: `another_models/ladder3.log`, `ladder3_metrics.json`, `ladder3_sheet.png`, `ladder3_e3_vs_anchor.png`, `a2test.{log,png,pt}`, `stage2_{anchors.json,full.pt,winners.pt,final.json,metrics.json,sheet.png,final_sheet.png}`, `full/refine/final.log`, `reconstructions_2.png`, `reconstructions_2_baseline.pth`.
+- Артефакты (`results/model_2/`): `ladder/{ladder3.log,ladder3_metrics.json,ladder3_sheet.png,ladder3_e3_vs_anchor.png}`, `blur_test/a2test.{log,png,pt}`, `optimization/stage2_{anchors.json,full.pt,winners.pt,final.json,metrics.json,sheet.png}`, `optimization/full/refine.log`, `final/{reconstructions_2.pth,stage2_final_sheet.png,final.log}`, `baseline/{reconstructions_2_baseline.pth,reconstructions_2.png,restore_model_2.log}`.
 - Пулы: `/tmp/fmnist` (готов), `/tmp/cifar10` (готов, 2000 test-изображений).
 - Среда: Python 3.14.7, PyTorch 2.15.0+cpu, 3 потока; LPIPS(VGG) ≈ 36 мс/шаг.

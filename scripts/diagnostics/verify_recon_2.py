@@ -1,9 +1,11 @@
 """Финальная проверка обменного файла reconstructions_2.pth (формат plan.md/EVAL.ipynb)."""
+import sys
 from pathlib import Path
 
 import torch
 
-path = Path("another_models/reconstructions_2.pth")
+ROOT = Path(__file__).resolve().parents[2]
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "model_2" / "final" / "reconstructions_2.pth"
 raw = torch.load(path, map_location="cpu", weights_only=True)
 
 expected = set(range(5))

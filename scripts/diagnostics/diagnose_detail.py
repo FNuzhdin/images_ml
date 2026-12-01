@@ -9,11 +9,14 @@
 Если уверенность сохраняется после стирания деталей — цветные вкрапления
 ненужный «эксплойт», а не восстановленная информация.
 """
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 torch.set_num_threads(3)
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class SmallCNN(nn.Module):
@@ -42,12 +45,13 @@ class SmallCNN(nn.Module):
         return out
 
 
-traced = torch.jit.load("another_models/model_traced_2.pt", map_location="cpu").eval()
+traced = torch.jit.load(str(ROOT / "models" / "model_traced_2.pt"), map_location="cpu").eval()
 native = SmallCNN(5)
 native.load_state_dict(traced.state_dict())
 native.eval()
 
-recon = torch.load("another_models/reconstructions_2.pth", map_location="cpu", weights_only=True)
+recon = torch.load(ROOT / "results" / "model_2" / "final" / "reconstructions_2.pth",
+                   map_location="cpu", weights_only=True)
 
 
 def probs(x):

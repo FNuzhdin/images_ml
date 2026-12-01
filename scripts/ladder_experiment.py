@@ -25,7 +25,8 @@ from torchvision import transforms
 from restore_model_2 import SmallCNN, batchnorm_layers, temporary_eval, total_variation
 
 IMG = 64
-torch.hub.set_dir(str(Path(".venv") / "share" / "torch" / "hub"))
+ROOT = Path(__file__).resolve().parents[1]
+torch.hub.set_dir(str(ROOT / ".venv" / "share" / "torch" / "hub"))
 import lpips as lpips_lib
 
 lp_metric = lpips_lib.LPIPS(net="vgg").to("cpu").eval()
@@ -187,7 +188,7 @@ def metrics_of(model, x, target, pool, topk=20):
 
 def main():
     t0 = time.perf_counter()
-    traced = torch.jit.load("another_models/model_traced_2.pt", map_location="cpu")
+    traced = torch.jit.load(str(ROOT / "models" / "model_traced_2.pt"), map_location="cpu")
     model = SmallCNN(5)
     model.load_state_dict(traced.state_dict())
     model.eval()
@@ -206,7 +207,7 @@ def main():
     lp_ms = (time.perf_counter() - t1) / 10 * 1000
     print(f"LPIPS fwd+bwd: {lp_ms:.1f} ms/шаг")
 
-    old_recon = torch.load("another_models/reconstructions_2.pth",
+    old_recon = torch.load(ROOT / "results" / "model_2" / "baseline" / "reconstructions_2_baseline.pth",
                            map_location="cpu", weights_only=True)
     ref = metrics_of(model, old_recon[3], 3, pool)
     print("старая реконструкция класса 3: " + json.dumps(ref, ensure_ascii=False))
@@ -263,8 +264,8 @@ def main():
     sheet = torch.cat(rows, dim=0)
     grid = make_grid(sheet, nrow=3, padding=4, pad_value=1.0)
     grid = (grid * 255).clamp(0, 255).to(torch.uint8)
-    Image.fromarray(grid.permute(1, 2, 0).numpy()).save("another_models/ladder3_sheet.png")
-    print("карточка: another_models/ladder3_sheet.png")
+    Image.fromarray(grid.permute(1, 2, 0).numpy()).save(str(ROOT / "results" / "model_2" / "ladder" / "ladder3_sheet.png"))
+    print("карточка: results/model_2/ladder/ladder3_sheet.png")
 
     out = {"ref_old_class3": ref, "runs": results, "best": {n: k for n, k in
            ((n, max((f"{n}_r{s}" for s in (0, 1)), key=lambda q: results[q]['P_target']))
@@ -272,7 +273,7 @@ def main():
            "lpips_ms_per_step": lp_ms, "e3_anchor": anchor,
            "pool": "CIFAR-10/FMNIST test, 2000 изображений, /tmp",
            "total_min": (time.perf_counter() - t0) / 60}
-    Path("another_models/ladder3_metrics.json").write_text(
+    (ROOT / "results" / "model_2" / "ladder" / "ladder3_metrics.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nГотово за {out['total_min']:.1f} мин.")
 
